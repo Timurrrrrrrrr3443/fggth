@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сумоприват Банк</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff5e62;
+            --success: #56ab2f;
+            --warning: #ff9966;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Dark theme variables */
+        .dark-theme {
+            --primary: #7d3cff;
+            --secondary: #3498db;
+            --accent: #ff7675;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #2c3e50;
+            --dark: #ecf0f1;
+            --gray: #bdc3c7;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Blue theme variables */
+        .blue-theme {
+            --primary: #2196F3;
+            --secondary: #03A9F4;
+            --accent: #FF4081;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --light: #E3F2FD;
+            --dark: #0D47A1;
+            --gray: #607D8B;
+        }
+        
+        /* Green theme variables */
+        .green-theme {
+            --primary: #2E7D32;
+            --secondary: #4CAF50;
+            --accent: #FF5722;
+            --success: #8BC34A;
+            --warning: #FFC107;
+            --light: #E8F5E9;
+            --dark: #1B5E20;
+            --gray: #78909C;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            transition: var(--transition);
+            padding: 0;
+            margin: 0;
+        }
+        
+        .dark-theme body {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+        
+        .blue-theme body {
+            background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+        }
+        
+        .green-theme body {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+        }
+        
+        /* Main app container without phone frame */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            margin: 0 auto;
+            background: white;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .dark-theme .app-container {
+            background: #34495e;
+        }
+        
+        .blue-theme .app-container {
+            background: #E3F2FD;
+        }
+        
+        .green-theme .app-container {
+            background: #E8F5E9;
+        }
+        
+        /* Status bar - simplified */
+        .status-bar {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Main content */
+        .content {
+            padding: 20px;
+            height: calc(100vh - 140px);
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+        
+        .dark-theme .content {
+            background: #34495e;
+        }
+        
+        .blue-theme .content {
+            background: #E3F2FD;
+        }
+        
+        .green-theme .content {
+            background: #E8F5E9;
+        }
+        
+        .balance-card {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .balance-amount {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .card-number {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+        
+        .card-expiry {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Quick actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .action-btn {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .dark-theme .action-btn {
+            background: #2c3e50;
+            color: var(--dark);
+        }
+        
+        .blue-theme .action-btn {
+            background: white;
+        }
+        
+        .green-theme .action-btn {
+            background: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            background: var(--light);
+        }
+        
+        .action-btn i {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .action-btn span {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Transactions */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .dark-theme .section-title {
+            color: var(--dark);
+        }
+        
+        .transactions-list {
+            margin-bottom: 30px;
+        }
+        
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            background: var(--light);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .dark-theme .transaction-item {
+            background: #2c3e50;
+            color: var(--dark);
+        }
+        
+        .transaction-item:hover {
+            background: #e9ecef;
+        }
+        
+        .dark-theme .transaction-item:hover {
+            background: #3b5168;
+        }
+        
+        .transaction-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .transaction-details {
+            flex-grow: 1;
+        }
+        
+        .transaction-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-date {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .transaction-amount {
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .positive {
+            color: var(--success);
+        }
+        
+        .negative {
+            color: var(--accent);
+        }
+        
+        /* Forms */
+        .form-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            padding: 20px;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+            transition: var(--transition);
+        }
+        
+        .dark-theme .form-container {
+            background: #34495e;
+            color: var(--dark);
+        }
+        
+        .blue-theme .form-container {
+            background: #E3F2FD;
+        }
+        
+        .green-theme .form-container {
+            background: #E8F5E9;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .close-btn {
+            background: var(--light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .dark-theme .close-btn {
+            background: #2c3e50;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5eb;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: white;
+            color: var(--dark);
+        }
+        
+        .dark-theme .form-input {
+            background: #2c3e50;
+            border-color: #4a6583;
+            color: var(--dark);
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .code-inputs {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .code-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #e1e5eb;
+            border-radius: 10px;
+            transition: var(--transition);
+            background: white;
+            color: var(--dark);
+        }
+        
+        .dark-theme .code-input {
+            background: #2c3e50;
+            border-color: #4a6583;
+            color: var(--dark);
+        }
+        
+        .code-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .code-input.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .dark-theme .btn-secondary {
+            background: #2c3e50;
+        }
+        
+        .dark-theme .btn-secondary:hover {
+            background: #3b5168;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .resend-code {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--gray);
+        }
+        
+        .resend-code a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .resend-code a:hover {
+            text-decoration: underline;
+        }
+        
+        .timer {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            max-width: 90%;
+            text-align: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; bottom: 0; }
+            to { opacity: 1; bottom: 20px; }
+        }
+        
+        /* Profile section */
+        .profile-section {
+            padding: 20px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        
+        .profile-info h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            color: var(--gray);
+        }
+        
+        .profile-menu {
+            margin-top: 30px;
+        }
+        
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #e1e5eb;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .dark-theme .profile-menu-item {
+            border-bottom-color: #4a6583;
+        }
+        
+        .profile-menu-item:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+            padding-left: 10px;
+        }
+        
+        .dark-theme .profile-menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .profile-menu-item i {
+            width: 40px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        /* Security section */
+        .security-section {
+            padding: 20px;
+        }
+        
+        .security-item {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .dark-theme .security-item {
+            background: #2c3e50;
+        }
+        
+        .security-info h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .security-info p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .security-status {
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .status-active {
+            background: rgba(86, 171, 47, 0.2);
+            color: var(--success);
+        }
+        
+        .status-inactive {
+            background: rgba(108, 117, 125, 0.2);
+            color: var(--gray);
+        }
+        
+        /* Theme selector */
+        .theme-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .theme-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+        
+        .theme-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .theme-option.active {
+            border-color: var(--primary);
+        }
+        
+        .theme-default {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .theme-dark {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+        
+        .theme-blue {
+            background: linear-gradient(135deg, #2196F3 0%, #03A9F4 100%);
+            color: white;
+        }
+        
+        .theme-green {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+        }
+        
+        /* History section */
+        .history-section {
+            padding: 20px;
+        }
+        
+        .history-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--light);
+            border-radius: 20px;
+            border: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        
+        .dark-theme .filter-btn {
+            background: #2c3e50;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Settings section */
+        .settings-section {
+            padding: 20px;
+        }
+        
+        .settings-group {
+            margin-bottom: 30px;
+        }
+        
+        .settings-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e1e5eb;
+        }
+        
+        .dark-theme .settings-item {
+            border-bottom-color: #4a6583;
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        
+        .settings-item-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .settings-item-left i {
+            width: 40px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        /* Menu */
+        .menu {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #e1e5eb;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            z-index: 10;
+            transition: var(--transition);
+            max-width: 480px;
+            margin: 0 auto;
+            right: 0;
+        }
+        
+        .dark-theme .menu {
+            background: #34495e;
+            border-top-color: #4a6583;
+        }
+        
+        .blue-theme .menu {
+            background: #E3F2FD;
+        }
+        
+        .green-theme .menu {
+            background: #E8F5E9;
+        }
+        
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .menu-item.active {
+            color: var(--primary);
+        }
+        
+        .menu-item i {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .menu-item span {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Hidden elements */
+        .hidden {
+            display: none;
+        }
+        
+        .visible {
+            display: block;
+        }
+        
+        /* Centering for desktop */
+        @media (min-width: 481px) {
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+            
+            .app-container {
+                border-radius: 20px;
+                height: 90vh;
+                max-height: 900px;
+            }
+            
+            .menu {
+                border-bottom-left-radius: 20px;
+                border-bottom-right-radius: 20px;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-height: 700px) {
+            .balance-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .balance-amount {
+                font-size: 30px;
+                margin-bottom: 15px;
+            }
+            
+            .quick-actions {
+                margin-bottom: 20px;
+            }
+            
+            .action-btn {
+                padding: 12px 8px;
+            }
+            
+            .content {
+                padding: 15px;
+                height: calc(100vh - 130px);
+            }
+        }
+    </style>
+</head>
+<body class="default-theme">
+    <div class="app-container">
+        <!-- Status bar -->
+        <div class="status-bar">
+            <span>Сумоприват Банк</span>
+            <span id="current-time">12:34</span>
+        </div>
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <span>Сумоприват</span>
+            </div>
+            <div class="user-avatar" id="user-avatar">
+                ?
+            </div>
+        </div>
+        
+        <!-- Main content (Home) -->
+        <div class="content visible" id="home-content">
+            <!-- Balance card -->
+            <div class="balance-card">
+                <div class="balance-label">Ваш баланс</div>
+                <div class="balance-amount" id="balance-amount">25 647,50 ₴</div>
+                <div class="card-number">**** **** **** 4587</div>
+                <div class="card-expiry">08/25</div>
+            </div>
+            
+            <!-- Quick actions -->
+            <div class="quick-actions">
+                <div class="action-btn" id="send-money-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Переказ</span>
+                </div>
+                <div class="action-btn" id="top-up-btn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Поповнити</span>
+                </div>
+                <div class="action-btn" id="payments-btn">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Оплатити</span>
+                </div>
+                <div class="action-btn" id="cards-btn">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Картки</span>
+                </div>
+            </div>
+            
+            <!-- Recent transactions -->
+            <div class="transactions-list">
+                <div class="section-title">
+                    <span>Останні операції</span>
+                    <span style="font-size: 14px; color: var(--primary); cursor: pointer;" id="view-all">Всі</span>
+                </div>
+                
+                <div id="transactions-container">
+                    <!-- Transactions will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile content -->
+        <div class="content hidden" id="profile-content">
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar">?</div>
+                    <div class="profile-info">
+                        <h2 id="profile-name">Користувач</h2>
+                        <p id="profile-phone">+380 XX XXX XX XX</p>
+                        <p id="profile-email">user@example.com</p>
+                    </div>
+                </div>
+                
+                <div class="profile-menu">
+                    <div class="profile-menu-item" id="profile-edit">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Редагувати профіль</span>
+                    </div>
+                    <div class="profile-menu-item" id="profile-security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Безпека</span>
+                    </div>
+                    <div class="profile-menu-item" id="profile-cards">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Мої картки</span>
+                    </div>
+                    <div class="profile-menu-item" id="profile-theme">
+                        <i class="fas fa-palette"></i>
+                        <span>Тема додатку</span>
+                    </div>
+                    <div class="profile-menu-item" id="profile-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Вийти з акаунту</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Security content -->
+        <div class="content hidden" id="security-content">
+            <div class="security-section">
+                <h2 style="margin-bottom: 20px;">Налаштування безпеки</h2>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h3>Двофакторна аутентифікація</h3>
+                        <p>Додатковий захист при вході в акаунт</p>
+                    </div>
+                    <div class="security-status status-active" id="2fa-status">Увімкнено</div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h3>Біометрія</h3>
+                        <p>Вхід за допомогою відбитку пальця або обличчя</p>
+                    </div>
+                    <div class="security-status status-inactive" id="biometry-status">Вимкнено</div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h3>Парольна фраза</h3>
+                        <p>Створення парольної фрази для додаткової безпеки</p>
+                    </div>
+                    <div class="security-status status-inactive" id="passphrase-status">Не встановлено</div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h3>Секретне запитання</h3>
+                        <p>Відновлення доступу через секретне запитання</p>
+                    </div>
+                    <div class="security-status status-active" id="question-status">Увімкнено</div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-info">
+                        <h3>Блокування додатку</h3>
+                        <p>Автоматичне блокування після неактивності</p>
+                    </div>
+                    <div class="security-status status-active" id="lock-status">1 хв</div>
+                </div>
+                
+                <button class="btn btn-secondary" id="security-help" style="margin-top: 30px;">
+                    <i class="fas fa-shield-alt"></i> Довідка з безпеки
+                </button>
+            </div>
+        </div>
+        
+        <!-- Theme content -->
+        <div class="content hidden" id="theme-content">
+            <div class="security-section">
+                <h2 style="margin-bottom: 20px;">Вибір теми</h2>
+                <p style="margin-bottom: 20px; color: var(--gray);">Оберіть тему для зручного використання додатку</p>
+                
+                <div class="theme-options">
+                    <div class="theme-option theme-default active" data-theme="default">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="theme-option theme-dark" data-theme="dark">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="theme-option theme-blue" data-theme="blue">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="theme-option theme-green" data-theme="green">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <div class="settings-title">Налаштування теми</div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <i class="fas fa-adjust"></i>
+                            <span>Автоматична зміна теми</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-theme">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <i class="fas fa-brush"></i>
+                            <span>Плавні переходи</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="smooth-transitions" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- History content -->
+        <div class="content hidden" id="history-content">
+            <div class="history-section">
+                <h2 style="margin-bottom: 20px;">Історія операцій</h2>
+                
+                <div class="history-filters">
+                    <button class="filter-btn active" data-filter="all">Всі</button>
+                    <button class="filter-btn" data-filter="incoming">Надходження</button>
+                    <button class="filter-btn" data-filter="outgoing">Витрати</button>
+                    <button class="filter-btn" data-filter="week">За тиждень</button>
+                    <button class="filter-btn" data-filter="month">За місяць</button>
+                </div>
+                
+                <div id="history-transactions-container">
+                    <!-- History transactions will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings content -->
+        <div class="content hidden" id="settings-content">
+            <div class="settings-section">
+                <h2 style="margin-bottom: 20px;">Налаштування</h2>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Сповіщення</div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <i class="fas fa-bell"></i>
+                            <span>Сповіщення про операції</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notif-transactions" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <i class="fas fa-sms"></i>
+                            <span>СМС-сповіщення</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notif-sms">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Безпека</div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <i class="fas fa-fingerprint"></i>
+                            <span>Вхід по відбитку</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="security-fingerprint">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <i class="fas fa-lock"></i>
+                            <span>Двофакторна аутентифікація</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="security-2fa" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Додатково</div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <i class="fas fa-moon"></i>
+                            <span>Темна тема</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="theme-dark-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item" id="settings-language">
+                        <div class="settings-item-left">
+                            <i class="fas fa-globe"></i>
+                            <span>Мова</span>
+                        </div>
+                        <span>Українська</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary" id="settings-help" style="margin-top: 30px;">
+                    <i class="fas fa-question-circle"></i> Довідка та підтримка
+                </button>
+            </div>
+        </div>
+        
+        <!-- Send money form -->
+        <div class="form-container" id="send-money-form">
+            <div class="form-header">
+                <div class="form-title">Переказ коштів</div>
+                <div class="close-btn" id="close-send-form">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Картка отримувача</label>
+                <input type="text" class="form-input" id="recipient-card" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Сума</label>
+                <input type="number" class="form-input" id="send-amount" placeholder="0.00 ₴">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Призначення платежу</label>
+                <input type="text" class="form-input" id="payment-purpose" placeholder="Наприклад: за послуги">
+            </div>
+            
+            <button class="btn btn-primary" id="confirm-send">Надіслати</button>
+        </div>
+        
+        <!-- Top up form -->
+        <div class="form-container" id="top-up-form">
+            <div class="form-header">
+                <div class="form-title">Поповнення рахунку</div>
+                <div class="close-btn" id="close-top-up-form">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Сума поповнення</label>
+                <input type="number" class="form-input" id="top-up-amount" placeholder="0.00 ₴" min="10" max="50000">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Метод поповнення</label>
+                <select class="form-input" id="top-up-method">
+                    <option value="card">Карткою</option>
+                    <option value="terminal">Термінал</option>
+                    <option value="bank">У відділенні банку</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary" id="confirm-top-up">Поповнити</button>
+        </div>
+        
+        <!-- Payments form -->
+        <div class="form-container" id="payments-form">
+            <div class="form-header">
+                <div class="form-title">Оплата послуг</div>
+                <div class="close-btn" id="close-payments-form">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Виберіть послугу</label>
+                <select class="form-input" id="payment-service">
+                    <option value="internet">Інтернет</option>
+                    <option value="mobile">Мобільний зв'язок</option>
+                    <option value="electricity">Електроенергія</option>
+                    <option value="water">Водопостачання</option>
+                    <option value="gas">Газопостачання</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Номер особового рахунку</label>
+                <input type="text" class="form-input" id="payment-account" placeholder="Введіть номер рахунку">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Сума оплати</label>
+                <input type="number" class="form-input" id="payment-amount" placeholder="0.00 ₴">
+            </div>
+            
+            <button class="btn btn-primary" id="confirm-payment">Сплатити</button>
+        </div>
+        
+        <!-- Cards form -->
+        <div class="form-container" id="cards-form">
+            <div class="form-header">
+                <div class="form-title">Мої картки</div>
+                <div class="close-btn" id="close-cards-form">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div id="cards-list">
+                <!-- Cards will be loaded here -->
+            </div>
+            
+            <button class="btn btn-primary" id="add-card-btn" style="margin-top: 20px;">
+                <i class="fas fa-plus"></i> Додати картку
+            </button>
+        </div>
+        
+        <!-- Registration form -->
+        <div class="form-container visible" id="registration-form">
+            <div class="form-header">
+                <div class="form-title">Реєстрація</div>
+                <div class="close-btn" id="close-reg-form">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Номер телефону</label>
+                <input type="tel" class="form-input" id="reg-phone" placeholder="+380 XX XXX XX XX">
+                <small style="color: var(--gray); display: block; margin-top: 5px;">На цей номер буде надіслано код підтвердження</small>
+            </div>
+            
+            <button class="btn btn-primary" id="send-code-btn">Надіслати код</button>
+        </div>
+        
+        <!-- Verification code form -->
+        <div class="form-container" id="verification-form">
+            <div class="form-header">
+                <div class="form-title">Підтвердження коду</div>
+                <div class="close-btn" id="close-verification-form">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Введіть 4-значний код з СМС</label>
+                <div class="code-inputs">
+                    <input type="text" class="code-input" maxlength="1" data-index="0">
+                    <input type="text" class="code-input" maxlength="1" data-index="1">
+                    <input type="text" class="code-input" maxlength="1" data-index="2">
+                    <input type="text" class="code-input" maxlength="1" data-index="3">
+                </div>
+                <input type="hidden" id="verification-code-full">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Ім'я та прізвище</label>
+                <input type="text" class="form-input" id="reg-name" placeholder="Введіть ПІБ">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Електронна пошта</label>
+                <input type="email" class="form-input" id="reg-email" placeholder="example@email.com">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Пароль</label>
+                <input type="password" class="form-input" id="reg-password" placeholder="Створіть пароль">
+            </div>
+            
+            <button class="btn btn-primary" id="confirm-registration" disabled>Зареєструватися</button>
+            
+            <div class="resend-code">
+                Не отримали код? <a href="#" id="resend-code-link">Надіслати ще раз</a> (<span id="resend-timer" class="timer">60</span> сек)
+            </div>
+        </div>
+        
+        <!-- Login form -->
+        <div class="form-container" id="login-form">
+            <div class="form-header">
+                <div class="form-title">Вхід</div>
+                <div class="close-btn" id="close-login-form">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Номер телефону</label>
+                <input type="text" class="form-input" id="login-phone" placeholder="+380 XX XXX XX XX">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Пароль</label>
+                <input type="password" class="form-input" id="login-password" placeholder="Введіть пароль">
+            </div>
+            
+            <button class="btn btn-primary" id="confirm-login">Увійти</button>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" id="go-to-register">Створити акаунт</button>
+            </div>
+        </div>
+        
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            Операція успішно виконана!
+        </div>
+        
+        <!-- Menu -->
+        <div class="menu">
+            <div class="menu-item active" id="menu-home">
+                <i class="fas fa-home"></i>
+                <span>Головна</span>
+            </div>
+            <div class="menu-item" id="menu-history">
+                <i class="fas fa-history"></i>
+                <span>Історія</span>
+            </div>
+            <div class="menu-item" id="menu-profile">
+                <i class="fas fa-user"></i>
+                <span>Профіль</span>
+            </div>
+            <div class="menu-item" id="menu-settings">
+                <i class="fas fa-cog"></i>
+                <span>Налаштування</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initial data
+        let currentUser = null;
+        let balance = 25647.50;
+        let generatedCode = '2012'; // Фіксований код для всіх
+        let codeTimer = null;
+        let timerSeconds = 60;
+        let currentTheme = 'default';
+        let securitySettings = {
+            twoFactor: true,
+            biometry: false,
+            passphrase: false,
+            secretQuestion: true,
+            appLock: true,
+            lockTimeout: 1
+        };
+        
+        let cards = [
+            { id: 1, number: "4587", fullNumber: "**** **** **** 4587", type: "Mastercard", balance: 25647.50, expiry: "08/25", active: true },
+            { id: 2, number: "1234", fullNumber: "**** **** **** 1234", type: "Visa", balance: 5420.00, expiry: "12/23", active: true },
+            { id: 3, number: "5678", fullNumber: "**** **** **** 5678", type: "Mastercard", balance: 0, expiry: "03/24", active: false }
+        ];
+        
+        let transactions = [
+            { id: 1, name: "Переказ Олег П.", date: "Сьогодні, 10:23", amount: -1200, type: "outgoing", icon: "fas fa-paper-plane", iconColor: "#ff5e62", category: "transfer" },
+            { id: 2, name: "Поповнення картки", date: "Сьогодні, 09:15", amount: 5000, type: "incoming", icon: "fas fa-plus-circle", iconColor: "#56ab2f", category: "topup" },
+            { id: 3, name: "Оплата інтернету", date: "Вчора, 18:45", amount: -450, type: "outgoing", icon: "fas fa-wifi", iconColor: "#2575fc", category: "payment" },
+            { id: 4, name: "Зарплата", date: "15 бер, 08:00", amount: 21500, type: "incoming", icon: "fas fa-money-check-alt", iconColor: "#56ab2f", category: "salary" },
+            { id: 5, name: "Кав'ярня 'Львівська'", date: "14 бер, 12:30", amount: -185, type: "outgoing", icon: "fas fa-coffee", iconColor: "#8B4513", category: "food" },
+            { id: 6, name: "Переказ на картку 1234", date: "13 бер, 14:20", amount: -1500, type: "outgoing", icon: "fas fa-exchange-alt", iconColor: "#ff5e62", category: "transfer" },
+            { id: 7, name: "Поповнення через термінал", date: "12 бер, 16:45", amount: 2000, type: "incoming", icon: "fas fa-terminal", iconColor: "#56ab2f", category: "topup" },
+            { id: 8, name: "Оплата мобільного зв'язку", date: "11 бер, 11:30", amount: -250, type: "outgoing", icon: "fas fa-mobile-alt", iconColor: "#2575fc", category: "payment" }
+        ];
+        
+        // DOM elements
+        const homeContent = document.getElementById('home-content');
+        const profileContent = document.getElementById('profile-content');
+        const securityContent = document.getElementById('security-content');
+        const themeContent = document.getElementById('theme-content');
+        const historyContent = document.getElementById('history-content');
+        const settingsContent = document.getElementById('settings-content');
+        
+        const sendMoneyBtn = document.getElementById('send-money-btn');
+        const sendMoneyForm = document.getElementById('send-money-form');
+        const closeSendForm = document.getElementById('close-send-form');
+        const confirmSendBtn = document.getElementById('confirm-send');
+        
+        const topUpBtn = document.getElementById('top-up-btn');
+        const topUpForm = document.getElementById('top-up-form');
+        const closeTopUpForm = document.getElementById('close-top-up-form');
+        const confirmTopUpBtn = document.getElementById('confirm-top-up');
+        
+        const paymentsBtn = document.getElementById('payments-btn');
+        const paymentsForm = document.getElementById('payments-form');
+        const closePaymentsForm = document.getElementById('close-payments-form');
+        const confirmPaymentBtn = document.getElementById('confirm-payment');
+        
+        const cardsBtn = document.getElementById('cards-btn');
+        const cardsForm = document.getElementById('cards-form');
+        const closeCardsForm = document.getElementById('close-cards-form');
+        const addCardBtn = document.getElementById('add-card-btn');
+        const cardsList = document.getElementById('cards-list');
+        
+        const registrationForm = document.getElementById('registration-form');
+        const verificationForm = document.getElementById('verification-form');
+        const loginForm = document.getElementById('login-form');
+        
+        const closeRegForm = document.getElementById('close-reg-form');
+        const closeVerificationForm = document.getElementById('close-verification-form');
+        const closeLoginForm = document.getElementById('close-login-form');
+        
+        const sendCodeBtn = document.getElementById('send-code-btn');
+        const confirmRegistrationBtn = document.getElementById('confirm-registration');
+        const confirmLoginBtn = document.getElementById('confirm-login');
+        const goToRegisterBtn = document.getElementById('go-to-register');
+        const resendCodeLink = document.getElementById('resend-code-link');
+        const resendTimer = document.getElementById('resend-timer');
+        
+        const notification = document.getElementById('notification');
+        const balanceAmount = document.getElementById('balance-amount');
+        const transactionsContainer = document.getElementById('transactions-container');
+        const historyTransactionsContainer = document.getElementById('history-transactions-container');
+        
+        const userAvatar = document.getElementById('user-avatar');
+        const profileAvatar = document.getElementById('profile-avatar');
+        const profileName = document.getElementById('profile-name');
+        const profilePhone = document.getElementById('profile-phone');
+        const profileEmail = document.getElementById('profile-email');
+        
+        const profileEditBtn = document.getElementById('profile-edit');
+        const profileSecurityBtn = document.getElementById('profile-security');
+        const profileCardsBtn = document.getElementById('profile-cards');
+        const profileThemeBtn = document.getElementById('profile-theme');
+        const profileLogoutBtn = document.getElementById('profile-logout');
+        
+        const securityHelpBtn = document.getElementById('security-help');
+        
+        const menuItems = document.querySelectorAll('.menu-item');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const codeInputs = document.querySelectorAll('.code-input');
+        const themeOptions = document.querySelectorAll('.theme-option');
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 60000);
+            
+            loadTransactions();
+            loadHistoryTransactions('all');
+            loadCards();
+            updateSecurityDisplay();
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('sumoprivat-theme');
+            if (savedTheme) {
+                setTheme(savedTheme);
+                // Update theme selector
+                themeOptions.forEach(option => {
+                    if (option.dataset.theme === savedTheme) {
+                        option.classList.add('active');
+                    } else {
+                        option.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Load security settings
+            const savedSecurity = localStorage.getItem('sumoprivat-security');
+            if (savedSecurity) {
+                securitySettings = JSON.parse(savedSecurity);
+                updateSecurityDisplay();
+            }
+            
+            // Show registration form by default (no user logged in)
+            hideAllContent();
+            registrationForm.style.display = 'block';
+            
+            // Auto-fill code inputs with 2012 for convenience
+            autoFillCode();
+        });
+        
+        // Auto-fill code inputs with 2012
+        function autoFillCode() {
+            setTimeout(() => {
+                codeInputs[0].value = '2';
+                codeInputs[1].value = '0';
+                codeInputs[2].value = '1';
+                codeInputs[3].value = '2';
+                checkCodeCompletion();
+            }, 500);
+        }
+        
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.getHours().toString().padStart(2, '0') + ':' + 
+                              now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        // Load transactions for home screen
+        function loadTransactions() {
+            transactionsContainer.innerHTML = '';
+            
+            // Show only last 5 transactions on home screen
+            const recentTransactions = transactions.slice(0, 5);
+            
+            recentTransactions.forEach(transaction => {
+                const transactionElement = createTransactionElement(transaction);
+                transactionsContainer.appendChild(transactionElement);
+            });
+        }
+        
+        // Load transactions for history screen
+        function loadHistoryTransactions(filter) {
+            historyTransactionsContainer.innerHTML = '';
+            
+            let filteredTransactions = [...transactions];
+            
+            if (filter === 'incoming') {
+                filteredTransactions = transactions.filter(t => t.type === 'incoming');
+            } else if (filter === 'outgoing') {
+                filteredTransactions = transactions.filter(t => t.type === 'outgoing');
+            } else if (filter === 'week') {
+                // Simulate week filter - just show last 7 transactions
+                filteredTransactions = transactions.slice(0, 7);
+            } else if (filter === 'month') {
+                // Simulate month filter - just show all
+                filteredTransactions = [...transactions];
+            }
+            
+            filteredTransactions.forEach(transaction => {
+                const transactionElement = createTransactionElement(transaction);
+                historyTransactionsContainer.appendChild(transactionElement);
+            });
+        }
+        
+        // Create transaction element
+        function createTransactionElement(transaction) {
+            const transactionElement = document.createElement('div');
+            transactionElement.className = 'transaction-item';
+            
+            const amountClass = transaction.amount >= 0 ? 'positive' : 'negative';
+            const amountSign = transaction.amount >= 0 ? '+' : '';
+            
+            transactionElement.innerHTML = `
+                <div class="transaction-icon" style="background: ${transaction.iconColor}">
+                    <i class="${transaction.icon}"></i>
+                </div>
+                <div class="transaction-details">
+                    <div class="transaction-name">${transaction.name}</div>
+                    <div class="transaction-date">${transaction.date}</div>
+                </div>
+                <div class="transaction-amount ${amountClass}">
+                    ${amountSign}${transaction.amount.toLocaleString('uk-UA')} ₴
+                </div>
+            `;
+            
+            return transactionElement;
+        }
+        
+        // Load cards
+        function loadCards() {
+            cardsList.innerHTML = '';
+            
+            cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'balance-card';
+                cardElement.style.marginBottom = '15px';
+                cardElement.style.padding = '20px';
+                cardElement.style.cursor = 'pointer';
+                
+                cardElement.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <div style="font-weight: 700; font-size: 18px;">${card.type}</div>
+                        <div style="font-size: 14px; background: ${card.active ? 'rgba(86, 171, 47, 0.2)' : 'rgba(108, 117, 125, 0.2)'}; 
+                             color: ${card.active ? '#56ab2f' : '#6c757d'}; padding: 5px 10px; border-radius: 10px;">
+                            ${card.active ? 'Активна' : 'Неактивна'}
+                        </div>
+                    </div>
+                    <div class="card-number">${card.fullNumber}</div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                        <div class="card-expiry">Термін: ${card.expiry}</div>
+                        <div style="font-weight: 700;">${card.balance.toLocaleString('uk-UA')} ₴</div>
+                    </div>
+                `;
+                
+                cardElement.addEventListener('click', () => {
+                    showNotification(`Картка закінчується на ${card.number}`);
+                });
+                
+                cardsList.appendChild(cardElement);
+            });
+        }
+        
+        // Update security display
+        function updateSecurityDisplay() {
+            document.getElementById('2fa-status').textContent = securitySettings.twoFactor ? 'Увімкнено' : 'Вимкнено';
+            document.getElementById('2fa-status').className = securitySettings.twoFactor ? 'security-status status-active' : 'security-status status-inactive';
+            
+            document.getElementById('biometry-status').textContent = securitySettings.biometry ? 'Увімкнено' : 'Вимкнено';
+            document.getElementById('biometry-status').className = securitySettings.biometry ? 'security-status status-active' : 'security-status status-inactive';
+            
+            document.getElementById('passphrase-status').textContent = securitySettings.passphrase ? 'Установлено' : 'Не встановлено';
+            document.getElementById('passphrase-status').className = securitySettings.passphrase ? 'security-status status-active' : 'security-status status-inactive';
+            
+            document.getElementById('question-status').textContent = securitySettings.secretQuestion ? 'Увімкнено' : 'Вимкнено';
+            document.getElementById('question-status').className = securitySettings.secretQuestion ? 'security-status status-active' : 'security-status status-inactive';
+            
+            document.getElementById('lock-status').textContent = securitySettings.appLock ? `${securitySettings.lockTimeout} хв` : 'Вимкнено';
+            document.getElementById('lock-status').className = securitySettings.appLock ? 'security-status status-active' : 'security-status status-inactive';
+            
+            // Update settings toggles
+            document.getElementById('security-2fa').checked = securitySettings.twoFactor;
+            document.getElementById('security-fingerprint').checked = securitySettings.biometry;
+        }
+        
+        // Set theme
+        function setTheme(theme) {
+            // Remove all theme classes
+            document.body.classList.remove('default-theme', 'dark-theme', 'blue-theme', 'green-theme');
+            
+            // Add selected theme class
+            document.body.classList.add(theme + '-theme');
+            
+            // Update current theme
+            currentTheme = theme;
+            
+            // Save to localStorage
+            localStorage.setItem('sumoprivat-theme', theme);
+            
+            // Update dark theme toggle in settings
+            document.getElementById('theme-dark-toggle').checked = theme === 'dark';
+            
+            // Update theme selector
+            themeOptions.forEach(option => {
+                if (option.dataset.theme === theme) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.style.background = type === 'success' ? 'var(--success)' : 
+                                          type === 'error' ? 'var(--accent)' : 'var(--warning)';
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Start timer for resend code
+        function startResendTimer() {
+            timerSeconds = 60;
+            resendTimer.textContent = timerSeconds;
+            resendCodeLink.style.pointerEvents = 'none';
+            resendCodeLink.style.opacity = '0.6';
+            
+            codeTimer = setInterval(() => {
+                timerSeconds--;
+                resendTimer.textContent = timerSeconds;
+                
+                if (timerSeconds <= 0) {
+                    clearInterval(codeTimer);
+                    resendCodeLink.style.pointerEvents = 'auto';
+                    resendCodeLink.style.opacity = '1';
+                }
+            }, 1000);
+        }
+        
+        // Hide all content sections
+        function hideAllContent() {
+            homeContent.classList.remove('visible');
+            homeContent.classList.add('hidden');
+            profileContent.classList.remove('visible');
+            profileContent.classList.add('hidden');
+            securityContent.classList.remove('visible');
+            securityContent.classList.add('hidden');
+            themeContent.classList.remove('visible');
+            themeContent.classList.add('hidden');
+            historyContent.classList.remove('visible');
+            historyContent.classList.add('hidden');
+            settingsContent.classList.remove('visible');
+            settingsContent.classList.add('hidden');
+            
+            sendMoneyForm.style.display = 'none';
+            topUpForm.style.display = 'none';
+            paymentsForm.style.display = 'none';
+            cardsForm.style.display = 'none';
+            registrationForm.style.display = 'none';
+            verificationForm.style.display = 'none';
+            loginForm.style.display = 'none';
+        }
+        
+        // Show home content
+        function showHomeContent() {
+            hideAllContent();
+            homeContent.classList.remove('hidden');
+            homeContent.classList.add('visible');
+        }
+        
+        // Show profile content
+        function showProfileContent() {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            profileContent.classList.remove('hidden');
+            profileContent.classList.add('visible');
+        }
+        
+        // Show security content
+        function showSecurityContent() {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            securityContent.classList.remove('hidden');
+            securityContent.classList.add('visible');
+        }
+        
+        // Show theme content
+        function showThemeContent() {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            themeContent.classList.remove('hidden');
+            themeContent.classList.add('visible');
+        }
+        
+        // Show history content
+        function showHistoryContent() {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            historyContent.classList.remove('hidden');
+            historyContent.classList.add('visible');
+        }
+        
+        // Show settings content
+        function showSettingsContent() {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            settingsContent.classList.remove('hidden');
+            settingsContent.classList.add('visible');
+        }
+        
+        // Show login form
+        function showLoginForm() {
+            hideAllContent();
+            loginForm.style.display = 'block';
+        }
+        
+        // Update user profile display
+        function updateUserProfile() {
+            if (currentUser) {
+                const initials = currentUser.name.split(' ').map(word => word[0]).join('').toUpperCase();
+                userAvatar.textContent = initials;
+                profileAvatar.textContent = initials;
+                profileName.textContent = currentUser.name;
+                profilePhone.textContent = currentUser.phone;
+                profileEmail.textContent = currentUser.email;
+            }
+        }
+        
+        // Send money functionality
+        sendMoneyBtn.addEventListener('click', () => {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            sendMoneyForm.style.display = 'block';
+        });
+        
+        closeSendForm.addEventListener('click', () => {
+            showHomeContent();
+        });
+        
+        confirmSendBtn.addEventListener('click', () => {
+            const recipientCard = document.getElementById('recipient-card').value;
+            const sendAmount = parseFloat(document.getElementById('send-amount').value);
+            const paymentPurpose = document.getElementById('payment-purpose').value;
+            
+            if (!recipientCard || recipientCard.replace(/\s/g, '').length !== 16) {
+                showNotification('Введіть правильний номер картки (16 цифр)', 'error');
+                return;
+            }
+            
+            if (!sendAmount || sendAmount <= 0) {
+                showNotification('Введіть коректну суму', 'error');
+                return;
+            }
+            
+            if (sendAmount > balance) {
+                showNotification('Недостатньо коштів на рахунку', 'error');
+                return;
+            }
+            
+            // Update balance
+            balance -= sendAmount;
+            balanceAmount.textContent = balance.toLocaleString('uk-UA', {minimumFractionDigits: 2}) + ' ₴';
+            
+            // Update active card balance
+            cards[0].balance = balance;
+            
+            // Add transaction
+            const now = new Date();
+            const dateString = `Сьогодні, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            
+            const newTransaction = {
+                id: transactions.length + 1,
+                name: `Переказ на картку ****${recipientCard.substring(recipientCard.length - 4)}`,
+                date: dateString,
+                amount: -sendAmount,
+                type: 'outgoing',
+                icon: 'fas fa-paper-plane',
+                iconColor: '#ff5e62',
+                category: 'transfer'
+            };
+            
+            transactions.unshift(newTransaction);
+            loadTransactions();
+            loadHistoryTransactions('all');
+            
+            // Reset form
+            document.getElementById('recipient-card').value = '';
+            document.getElementById('send-amount').value = '';
+            document.getElementById('payment-purpose').value = '';
+            
+            // Close form and show home
+            showHomeContent();
+            
+            // Show success notification
+            showNotification(`Успішно переказано ${sendAmount.toLocaleString('uk-UA')} ₴ на картку ****${recipientCard.substring(recipientCard.length - 4)}`);
+        });
+        
+        // Top up functionality
+        topUpBtn.addEventListener('click', () => {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            topUpForm.style.display = 'block';
+        });
+        
+        closeTopUpForm.addEventListener('click', () => {
+            showHomeContent();
+        });
+        
+        confirmTopUpBtn.addEventListener('click', () => {
+            const topUpAmount = parseFloat(document.getElementById('top-up-amount').value);
+            const topUpMethod = document.getElementById('top-up-method').value;
+            
+            if (!topUpAmount || topUpAmount < 10 || topUpAmount > 50000) {
+                showNotification('Сума повинна бути від 10 до 50 000 ₴', 'error');
+                return;
+            }
+            
+            // Update balance
+            balance += topUpAmount;
+            balanceAmount.textContent = balance.toLocaleString('uk-UA', {minimumFractionDigits: 2}) + ' ₴';
+            
+            // Update active card balance
+            cards[0].balance = balance;
+            
+            // Add transaction
+            const now = new Date();
+            const dateString = `Сьогодні, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            
+            const methodNames = {
+                'card': 'карткою',
+                'terminal': 'через термінал',
+                'bank': 'у відділенні банку'
+            };
+            
+            const newTransaction = {
+                id: transactions.length + 1,
+                name: `Поповнення ${methodNames[topUpMethod]}`,
+                date: dateString,
+                amount: topUpAmount,
+                type: 'incoming',
+                icon: 'fas fa-plus-circle',
+                iconColor: '#56ab2f',
+                category: 'topup'
+            };
+            
+            transactions.unshift(newTransaction);
+            loadTransactions();
+            loadHistoryTransactions('all');
+            
+            // Reset form
+            document.getElementById('top-up-amount').value = '';
+            
+            // Close form and show home
+            showHomeContent();
+            
+            // Show success notification
+            showNotification(`Рахунок успішно поповнено на ${topUpAmount.toLocaleString('uk-UA')} ₴`);
+        });
+        
+        // Payments functionality
+        paymentsBtn.addEventListener('click', () => {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            paymentsForm.style.display = 'block';
+        });
+        
+        closePaymentsForm.addEventListener('click', () => {
+            showHomeContent();
+        });
+        
+        confirmPaymentBtn.addEventListener('click', () => {
+            const paymentService = document.getElementById('payment-service').value;
+            const paymentAccount = document.getElementById('payment-account').value;
+            const paymentAmount = parseFloat(document.getElementById('payment-amount').value);
+            
+            if (!paymentAccount || paymentAccount.length < 5) {
+                showNotification('Введіть правильний номер рахунку', 'error');
+                return;
+            }
+            
+            if (!paymentAmount || paymentAmount <= 0) {
+                showNotification('Введіть коректну суму', 'error');
+                return;
+            }
+            
+            if (paymentAmount > balance) {
+                showNotification('Недостатньо коштів на рахунку', 'error');
+                return;
+            }
+            
+            // Update balance
+            balance -= paymentAmount;
+            balanceAmount.textContent = balance.toLocaleString('uk-UA', {minimumFractionDigits: 2}) + ' ₴';
+            
+            // Update active card balance
+            cards[0].balance = balance;
+            
+            // Add transaction
+            const now = new Date();
+            const dateString = `Сьогодні, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            
+            const serviceNames = {
+                'internet': 'Інтернет',
+                'mobile': 'Мобільний зв\'язок',
+                'electricity': 'Електроенергія',
+                'water': 'Водопостачання',
+                'gas': 'Газопостачання'
+            };
+            
+            const serviceIcons = {
+                'internet': 'fas fa-wifi',
+                'mobile': 'fas fa-mobile-alt',
+                'electricity': 'fas fa-bolt',
+                'water': 'fas fa-tint',
+                'gas': 'fas fa-fire'
+            };
+            
+            const newTransaction = {
+                id: transactions.length + 1,
+                name: `Оплата ${serviceNames[paymentService]}`,
+                date: dateString,
+                amount: -paymentAmount,
+                type: 'outgoing',
+                icon: serviceIcons[paymentService],
+                iconColor: '#2575fc',
+                category: 'payment'
+            };
+            
+            transactions.unshift(newTransaction);
+            loadTransactions();
+            loadHistoryTransactions('all');
+            
+            // Reset form
+            document.getElementById('payment-account').value = '';
+            document.getElementById('payment-amount').value = '';
+            
+            // Close form and show home
+            showHomeContent();
+            
+            // Show success notification
+            showNotification(`Оплату ${serviceNames[paymentService]} на суму ${paymentAmount.toLocaleString('uk-UA')} ₴ успішно виконано`);
+        });
+        
+        // Cards functionality
+        cardsBtn.addEventListener('click', () => {
+            if (!currentUser) {
+                showLoginForm();
+                return;
+            }
+            
+            hideAllContent();
+            cardsForm.style.display = 'block';
+        });
+        
+        closeCardsForm.addEventListener('click', () => {
+            showHomeContent();
+        });
+        
+        addCardBtn.addEventListener('click', () => {
+            showNotification('Функція додавання картки в розробці');
+        });
+        
+        // Registration with phone code verification
+        sendCodeBtn.addEventListener('click', () => {
+            const phone = document.getElementById('reg-phone').value;
+            
+            if (!phone || phone.length < 10) {
+                showNotification('Введіть правильний номер телефону', 'error');
+                return;
+            }
+            
+            // Fixed code 2012 for everyone
+            generatedCode = '2012';
+            
+            // Show notification with the code
+            showNotification(`Код підтвердження: ${generatedCode}. Введіть 2012 в поля для коду.`);
+            
+            // Switch to verification form
+            registrationForm.style.display = 'none';
+            verificationForm.style.display = 'block';
+            
+            // Start timer for resend
+            startResendTimer();
+            
+            // Auto-fill code with 2012
+            autoFillCode();
+            
+            // Focus first code input
+            codeInputs[0].focus();
+        });
+        
+        // Code input handling
+        codeInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                const index = parseInt(this.dataset.index);
+                const value = this.value;
+                
+                // Remove non-digit characters
+                if (!/^\d*$/.test(value)) {
+                    this.value = '';
+                    return;
+                }
+                
+                // Move to next input if digit entered
+                if (value.length === 1 && index < 3) {
+                    codeInputs[index + 1].focus();
+                }
+                
+                // Check if all inputs are filled
+                checkCodeCompletion();
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                const index = parseInt(this.dataset.index);
+                
+                // Move to previous input on backspace if current is empty
+                if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                    codeInputs[index - 1].focus();
+                }
+            });
+            
+            input.addEventListener('focus', function() {
+                this.classList.add('active');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.classList.remove('active');
+            });
+        });
+        
+        // Check if verification code is complete
+        function checkCodeCompletion() {
+            let fullCode = '';
+            codeInputs.forEach(input => {
+                fullCode += input.value;
+            });
+            
+            document.getElementById('verification-code-full').value = fullCode;
+            
+            // Enable registration button if code is complete
+            confirmRegistrationBtn.disabled = fullCode.length !== 4;
+        }
+        
+        // Confirm registration
+        confirmRegistrationBtn.addEventListener('click', () => {
+            const code = document.getElementById('verification-code-full').value;
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            
+            if (code !== generatedCode) {
+                showNotification(`Невірний код підтвердження. Правильний код: ${generatedCode}`, 'error');
+                return;
+            }
+            
+            if (!name || !email || !password) {
+                showNotification('Заповніть всі поля', 'error');
+                return;
+            }
+            
+            // Set current user
+            const phone = document.getElementById('reg-phone').value;
+            currentUser = {
+                name: name,
+                phone: phone,
+                email: email
+            };
+            
+            // Update UI
+            updateUserProfile();
+            
+            // Reset forms
+            document.getElementById('reg-phone').value = '';
+            codeInputs.forEach(input => input.value = '');
+            document.getElementById('reg-name').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-password').value = '';
+            
+            // Clear timer
+            if (codeTimer) {
+                clearInterval(codeTimer);
+            }
+            
+            // Show home content
+            showHomeContent();
+            
+            // Show success notification
+            showNotification('Реєстрація успішна! Ласкаво просимо до Сумоприват Банку!');
+        });
+        
+        // Resend code
+        resendCodeLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (timerSeconds > 0) return;
+            
+            // Send same code 2012 again
+            generatedCode = '2012';
+            const phone = document.getElementById('reg-phone').value;
+            
+            showNotification(`Код підтвердження: ${generatedCode}. Введіть 2012 в поля для коду.`);
+            
+            // Reset code inputs
+            codeInputs.forEach(input => {
+                input.value = '';
+            });
+            autoFillCode();
+            codeInputs[0].focus();
+            
+            // Start timer again
+            startResendTimer();
+            
+            showNotification('Новий код надіслано');
+        });
+        
+        // Login functionality
+        confirmLoginBtn.addEventListener('click', () => {
+            const phone = document.getElementById('login-phone').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!phone || !password) {
+                showNotification('Заповніть всі поля', 'error');
+                return;
+            }
+            
+            // For demo, accept any login with password length > 3
+            if (password.length < 4) {
+                showNotification('Пароль повинен містити принаймні 4 символи', 'error');
+                return;
+            }
+            
+            // Set demo user
+            currentUser = {
+                name: 'Користувач Демо',
+                phone: phone,
+                email: 'demo@example.com'
+            };
+            
+            // Update UI
+            updateUserProfile();
+            
+            // Reset form
+            document.getElementById('login-phone').value = '';
+            document.getElementById('login-password').value = '';
+            
+            // Show home content
+            showHomeContent();
+            
+            // Show success notification
+            showNotification('Вхід виконано успішно!');
+        });
+        
+        // Go to registration from login
+        goToRegisterBtn.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            registrationForm.style.display = 'block';
+        });
+        
+        // Close forms
+        closeRegForm.addEventListener('click', () => {
+            if (!currentUser) {
+                // If no user, stay on registration form
+                return;
+            }
+            showHomeContent();
+        });
+        
+        closeVerificationForm.addEventListener('click', () => {
+            if (!currentUser) {
+                verificationForm.style.display = 'none';
+                registrationForm.style.display = 'block';
+            } else {
+                showHomeContent();
+            }
+        });
+        
+        closeLoginForm.addEventListener('click', () => {
+            if (!currentUser) {
+                // If no user, stay on login form
+                return;
+            }
+            showHomeContent();
+        });
+        
+        // Profile menu actions
+        profileEditBtn.addEventListener('click', () => {
+            showNotification('Редагування профілю в розробці');
+        });
+        
+        profileSecurityBtn.addEventListener('click', () => {
+            showSecurityContent();
+        });
+        
+        profileCardsBtn.addEventListener('click', () => {
+            hideAllContent();
+            cardsForm.style.display = 'block';
+        });
+        
+        profileThemeBtn.addEventListener('click', () => {
+            showThemeContent();
+        });
+        
+        profileLogoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            userAvatar.textContent = '?';
+            showLoginForm();
+            showNotification('Ви вийшли з акаунту');
+        });
+        
+        // Security help button
+        securityHelpBtn.addEventListener('click', () => {
+            showNotification('Довідка з безпеки завантажується...');
+        });
+        
+        // Theme selection
+        themeOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const theme = this.dataset.theme;
+                
+                // Update active theme
+                themeOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Apply theme
+                setTheme(theme);
+                
+                showNotification(`Тема "${theme}" застосована`);
+            });
+        });
+        
+        // Security toggles
+        document.getElementById('security-2fa').addEventListener('change', function() {
+            securitySettings.twoFactor = this.checked;
+            localStorage.setItem('sumoprivat-security', JSON.stringify(securitySettings));
+            updateSecurityDisplay();
+            showNotification(this.checked ? 'Двофакторна аутентифікація увімкнена' : 'Двофакторна аутентифікація вимкнена');
+        });
+        
+        document.getElementById('security-fingerprint').addEventListener('change', function() {
+            securitySettings.biometry = this.checked;
+            localStorage.setItem('sumoprivat-security', JSON.stringify(securitySettings));
+            updateSecurityDisplay();
+            showNotification(this.checked ? 'Біометрія увімкнена' : 'Біометрія вимкнена');
+        });
+        
+        // Theme toggle in settings
+        document.getElementById('theme-dark-toggle').addEventListener('change', function() {
+            if (this.checked) {
+                setTheme('dark');
+                themeOptions.forEach(opt => {
+                    opt.classList.remove('active');
+                    if (opt.dataset.theme === 'dark') {
+                        opt.classList.add('active');
+                    }
+                });
+            } else {
+                setTheme('default');
+                themeOptions.forEach(opt => {
+                    opt.classList.remove('active');
+                    if (opt.dataset.theme === 'default') {
+                        opt.classList.add('active');
+                    }
+                });
+            }
+        });
+        
+        // Auto theme toggle
+        document.getElementById('auto-theme').addEventListener('change', function() {
+            showNotification(this.checked ? 'Автоматична зміна теми увімкнена' : 'Автоматична зміна теми вимкнена');
+        });
+        
+        // Menu navigation
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all menu items
+                menuItems.forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                const menuId = this.id;
+                
+                // Handle different menu items
+                switch(menuId) {
+                    case 'menu-home':
+                        showHomeContent();
+                        break;
+                    case 'menu-profile':
+                        showProfileContent();
+                        break;
+                    case 'menu-history':
+                        showHistoryContent();
+                        break;
+                    case 'menu-settings':
+                        showSettingsContent();
+                        break;
+                }
+            });
+        });
+        
+        // History filters
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all filter buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                loadHistoryTransactions(filter);
+            });
+        });
+        
+        // Format card number input
+        document.getElementById('recipient-card').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = '';
+            
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += ' ';
+                }
+                formattedValue += value[i];
+            }
+            
+            e.target.value = formattedValue;
+        });
+        
+        // Format phone input
+        document.getElementById('reg-phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.startsWith('380')) {
+                value = '+380' + value.substring(3);
+            } else if (value.startsWith('80')) {
+                value = '+380' + value.substring(2);
+            } else if (value.startsWith('0')) {
+                value = '+380' + value.substring(1);
+            }
+            
+            // Format as +380 XX XXX XX XX
+            if (value.length > 3) {
+                value = value.substring(0, 4) + ' ' + value.substring(4);
+            }
+            if (value.length > 7) {
+                value = value.substring(0, 7) + ' ' + value.substring(7);
+            }
+            if (value.length > 11) {
+                value = value.substring(0, 11) + ' ' + value.substring(11);
+            }
+            if (value.length > 14) {
+                value = value.substring(0, 14) + ' ' + value.substring(14);
+            }
+            
+            e.target.value = value.substring(0, 17); // Limit to max length
+        });
+        
+        // Apply same formatting to login phone
+        document.getElementById('login-phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.startsWith('380')) {
+                value = '+380' + value.substring(3);
+            } else if (value.startsWith('80')) {
+                value = '+380' + value.substring(2);
+            } else if (value.startsWith('0')) {
+                value = '+380' + value.substring(1);
+            }
+            
+            // Format as +380 XX XXX XX XX
+            if (value.length > 3) {
+                value = value.substring(0, 4) + ' ' + value.substring(4);
+            }
+            if (value.length > 7) {
+                value = value.substring(0, 7) + ' ' + value.substring(7);
+            }
+            if (value.length > 11) {
+                value = value.substring(0, 11) + ' ' + value.substring(11);
+            }
+            if (value.length > 14) {
+                value = value.substring(0, 14) + ' ' + value.substring(14);
+            }
+            
+            e.target.value = value.substring(0, 17);
+        });
+        
+        // User avatar click - show profile or login
+        userAvatar.addEventListener('click', () => {
+            if (!currentUser) {
+                showLoginForm();
+            } else {
+                showProfileContent();
+                // Activate profile menu item
+                menuItems.forEach(i => i.classList.remove('active'));
+                document.getElementById('menu-profile').classList.add('active');
+            }
+        });
+        
+        // View all transactions
+        document.getElementById('view-all').addEventListener('click', () => {
+            showHistoryContent();
+            // Activate history menu item
+            menuItems.forEach(i => i.classList.remove('active'));
+            document.getElementById('menu-history').classList.add('active');
+        });
+        
+        // Settings help button
+        document.getElementById('settings-help').addEventListener('click', () => {
+            showNotification('Довідка та підтримка в розробці');
+        });
+        
+        // Settings language
+        document.getElementById('settings-language').addEventListener('click', () => {
+            showNotification('Зміна мови в розробці');
+        });
+        
+        // Security items click
+        document.getElementById('2fa-status').addEventListener('click', function() {
+            const newStatus = !securitySettings.twoFactor;
+            securitySettings.twoFactor = newStatus;
+            localStorage.setItem('sumoprivat-security', JSON.stringify(securitySettings));
+            updateSecurityDisplay();
+            showNotification(newStatus ? 'Двофакторна аутентифікація увімкнена' : 'Двофакторна аутентифікація вимкнена');
+        });
+        
+        document.getElementById('biometry-status').addEventListener('click', function() {
+            const newStatus = !securitySettings.biometry;
+            securitySettings.biometry = newStatus;
+            localStorage.setItem('sumoprivat-security', JSON.stringify(securitySettings));
+            updateSecurityDisplay();
+            showNotification(newStatus ? 'Біометрія увімкнена' : 'Біометрія вимкнена');
+        });
+        
+        document.getElementById('passphrase-status').addEventListener('click', function() {
+            const newStatus = !securitySettings.passphrase;
+            securitySettings.passphrase = newStatus;
+            localStorage.setItem('sumoprivat-security', JSON.stringify(securitySettings));
+            updateSecurityDisplay();
+            showNotification(newStatus ? 'Парольна фраза встановлена' : 'Парольна фраза видалена');
+        });
+        
+        document.getElementById('question-status').addEventListener('click', function() {
+            const newStatus = !securitySettings.secretQuestion;
+            securitySettings.secretQuestion = newStatus;
+            localStorage.setItem('sumoprivat-security', JSON.stringify(securitySettings));
+            updateSecurityDisplay();
+            showNotification(newStatus ? 'Секретне запитання увімкнено' : 'Секретне запитання вимкнено');
+        });
+        
+        document.getElementById('lock-status').addEventListener('click', function() {
+            // Cycle through lock times: 1 min -> 5 min -> 10 min -> off -> 1 min
+            if (securitySettings.lockTimeout === 1) {
+                securitySettings.lockTimeout = 5;
+                securitySettings.appLock = true;
+            } else if (securitySettings.lockTimeout === 5) {
+                securitySettings.lockTimeout = 10;
+                securitySettings.appLock = true;
+            } else if (securitySettings.lockTimeout === 10) {
+                securitySettings.appLock = false;
+            } else {
+                securitySettings.lockTimeout = 1;
+                securitySettings.appLock = true;
+            }
+            
+            localStorage.setItem('sumoprivat-security', JSON.stringify(securitySettings));
+            updateSecurityDisplay();
+            
+            if (securitySettings.appLock) {
+                showNotification(`Блокування додатку після ${securitySettings.lockTimeout} хв неактивності`);
+            } else {
+                showNotification('Автоматичне блокування додатку вимкнено');
+            }
+        });
+        
+        // Auto-fill code on verification form show
+        document.getElementById('send-code-btn').addEventListener('click', function() {
+            setTimeout(() => {
+                autoFillCode();
+            }, 100);
+        });
+        
+        // Login with fixed credentials for testing
+        document.getElementById('login-phone').addEventListener('input', function() {
+            // Auto-fill with demo credentials
+            if (this.value.includes('380')) {
+                document.getElementById('login-password').value = 'demo1234';
+            }
+        });
+    </script>
+</body>
+</html>
